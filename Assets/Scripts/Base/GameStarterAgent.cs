@@ -46,6 +46,8 @@ namespace Base
                 gameObject.AddComponent(type);
             }
 
+            
+
             AssetLoadFacade.LoadAssetAsync<Sprite>("Icon/Gun/G_AR_3001_P.png", testImage.gameObject, (path, sprite) =>
             {
                 if (testImage != null && sprite != null)
