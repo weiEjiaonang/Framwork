@@ -12,6 +12,7 @@ namespace UI
         // Start is called before the first frame update
         void Start()
         {
+            var transform = this.GetComponent<Transform>();
             print("Hello New Game");
         }
 

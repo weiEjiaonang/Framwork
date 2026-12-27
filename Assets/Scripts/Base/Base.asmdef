@@ -3,7 +3,8 @@
     "rootNamespace": "",
     "references": [
         "YooAsset",
-        "YooAsset.MiniGame"
+        "YooAsset.MiniGame",
+        "HybridCLR.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
