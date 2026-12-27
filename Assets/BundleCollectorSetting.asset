@@ -46,16 +46,24 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
-    - GroupName: HotUpdate
+    - GroupName: HydClr
       GroupDesc: 
       AssetTags: 
       ActiveRuleName: EnableGroup
       Collectors:
-      - CollectPath: Assets/RawResources/HydClr
-        CollectorGUID: 
+      - CollectPath: Assets/RawResources/HydClr/Aot
+        CollectorGUID: 591db919f155b1e4da733a15bf6bff1f
         CollectorType: 0
         AddressRuleName: AddressByRelativeGameRes
         PackRuleName: PackDirectory
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
+      - CollectPath: Assets/RawResources/HydClr/Hot
+        CollectorGUID: 5d6221e86575d044f82c69ddd657a92d
+        CollectorType: 0
+        AddressRuleName: AddressByRelativeGameRes
+        PackRuleName: PackSeparately
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
