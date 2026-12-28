@@ -1,0 +1,15 @@
+<module name="demo">
+  <enum name="Quality" comment="品质">
+    <var name="WHITE" alias="白" value="1" />
+    <var name="GREEN" alias="绿" value="2" />
+    <var name="BLUE" alias="蓝" value="3" />
+  </enum>
+
+  <bean name="Demo" comment="示例配置">
+    <var name="id" type="int" comment="编号" />
+    <var name="name" type="string" comment="名称" />
+    <var name="quality" type="Quality" comment="品质" />
+  </bean>
+
+  <table name="TbDemo" value="Demo" index="id" input="demo/demo.xlsx" output="Demo/demo" group="c,s" comment="示例表" />
+</module>

@@ -46,6 +46,19 @@ MonoBehaviour:
         FilterRuleName: CollectAll
         AssetTags: 
         UserData: 
+    - GroupName: Config
+      GroupDesc: 
+      AssetTags: 
+      ActiveRuleName: EnableGroup
+      Collectors:
+      - CollectPath: Assets/RawResources/Config
+        CollectorGUID: 75a9b855324c4cc58531194d6468f1ef
+        CollectorType: 0
+        AddressRuleName: AddressByRelativeGameRes
+        PackRuleName: PackTopDirectory
+        FilterRuleName: CollectAll
+        AssetTags: 
+        UserData: 
     - GroupName: HydClr
       GroupDesc: 
       AssetTags: 

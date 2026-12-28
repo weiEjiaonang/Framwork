@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using UnityEngine;
 using YooAsset;
 
@@ -53,6 +54,40 @@ namespace Base
                 complete?.Invoke(path, h.AssetObject);
             };
             return handle;
+        }
+
+        /// <summary>
+        /// 同步读取 TextAsset 文本。调用前需确保 YooAsset 包已初始化完成。
+        /// </summary>
+        public static string LoadTextSync(string path, string packageName = "main")
+        {
+            var handle = GetPackage(packageName).LoadAssetSync<TextAsset>(path);
+            var asset = handle.AssetObject as TextAsset;
+            if (asset == null)
+            {
+                handle.Release();
+                throw new FileNotFoundException($"Text asset not found: {path}");
+            }
+            var text = asset.text;
+            handle.Release();
+            return text;
+        }
+
+        /// <summary>
+        /// 同步读取 TextAsset 字节（二进制配置表等用）。调用前需确保 YooAsset 包已初始化完成。
+        /// </summary>
+        public static byte[] LoadBytesSync(string path, string packageName = "main")
+        {
+            var handle = GetPackage(packageName).LoadAssetSync<TextAsset>(path);
+            var asset = handle.AssetObject as TextAsset;
+            if (asset == null)
+            {
+                handle.Release();
+                throw new FileNotFoundException($"Text asset not found: {path}");
+            }
+            var bytes = asset.bytes;
+            handle.Release();
+            return bytes;
         }
     }
 }

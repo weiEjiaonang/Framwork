@@ -15,7 +15,12 @@ namespace Base
         public Image testImage ;
 
 #if HYBRID_CLR
-        private const string HotUpdateDllAddress = "HydClr/Hot/UI.dll.bytes";
+        // 热更程序集按依赖顺序加载：Config 不依赖 UI，UI 依赖 Config
+        private static readonly string[] HotUpdateDllAddresses =
+        {
+            "HydClr/Hot/Config.dll.bytes",
+            "HydClr/Hot/UI.dll.bytes",
+        };
         private const string AotDllEntryAddress = "HydClr/Aot/AOT.dll.bytes";
 #endif
 
@@ -49,19 +54,32 @@ namespace Base
                 yield break;
             }
 
-            // 1. 加载热更程序集 UI
-            var handle = package.LoadAssetAsync<TextAsset>(HotUpdateDllAddress);
-            yield return handle;
-            var uiAsset = handle.AssetObject as TextAsset;
-            if (uiAsset == null)
+            // 1. 按依赖顺序加载热更程序集：Config 在前，UI 在后
+            Assembly configAssembly = null;
+            for (int i = 0; i < HotUpdateDllAddresses.Length; i++)
             {
-                Debug.LogError($"Load hot update dll failed: {HotUpdateDllAddress}");
+                string dllAddress = HotUpdateDllAddresses[i];
+                var handle = package.LoadAssetAsync<TextAsset>(dllAddress);
+                yield return handle;
+                var dllAsset = handle.AssetObject as TextAsset;
+                if (dllAsset == null)
+                {
+                    Debug.LogError($"Load hot update dll failed: {dllAddress}");
+                    yield break;
+                }
+                byte[] dllBytes = dllAsset.bytes;
+                handle.Release();
+                var loadedAssembly = Assembly.Load(dllBytes);
+                string assemblyName = loadedAssembly.GetName().Name;
+                Debug.Log($"热更dll加载完毕: {assemblyName}");
+                if (assemblyName == "Config") configAssembly = loadedAssembly;
+                else if (assemblyName == "UI") uiAssembly = loadedAssembly;
+            }
+            if (configAssembly == null || uiAssembly == null)
+            {
+                Debug.LogError("Hot update assemblies not fully loaded: Config/UI");
                 yield break;
             }
-            byte[] uiDllBytes = uiAsset.bytes;
-            handle.Release();
-            uiAssembly = Assembly.Load(uiDllBytes);
-            Debug.Log("热更dll加载完毕");
 
             // 2. 补充 AOT 元数据：HydClr/Aot 下所有 DLL 由 PackDirectory 打进同一个 bundle，
             //    用入口资源 AOT.dll.bytes 执行一次 LoadAllAssetsAsync，再从 AllAssetObjects 中按名称取各元数据 DLL
